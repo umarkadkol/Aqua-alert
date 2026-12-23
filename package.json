@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "build": "npm --prefix client run build",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build",
     "client:install": "npm --prefix client install",
     "client:dev": "npm --prefix client run dev",
     "db:init": "node database/init.js",
