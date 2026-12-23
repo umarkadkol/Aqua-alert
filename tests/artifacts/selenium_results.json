@@ -1,0 +1,99 @@
+{
+  "executedAt": "2026-12-23T05:10:11.558Z",
+  "browser": "Google Chrome (Headless)",
+  "baseUrl": "http://localhost:56615",
+  "totalTests": 10,
+  "passed": 10,
+  "failed": 0,
+  "totalDurationMs": 9825,
+  "results": [
+    {
+      "id": "ST-01",
+      "name": "Home Page, Live Community Feed & Incident Map Load",
+      "category": "UI / Functional",
+      "status": "PASS",
+      "durationMs": 909,
+      "detail": "Loaded hero, 6 category chips, Leaflet map, and live overview in 668 ms"
+    },
+    {
+      "id": "ST-02",
+      "name": "Registration Password Boundary Validation (< 6 chars)",
+      "category": "BVA / Validation",
+      "status": "PASS",
+      "durationMs": 611,
+      "detail": "Rejected 5-char password with inline error: \"Password must be at least 6 characters long.\""
+    },
+    {
+      "id": "ST-03",
+      "name": "Valid Citizen Registration & Redirect to Login",
+      "category": "Functional",
+      "status": "PASS",
+      "durationMs": 1224,
+      "detail": "Registered user_id=8 and redirected to /login?registered=1"
+    },
+    {
+      "id": "ST-04",
+      "name": "Login Rejection on Wrong Password",
+      "category": "Equivalence Partitioning",
+      "status": "PASS",
+      "durationMs": 623,
+      "detail": "Denied wrong credentials cleanly with alert: \"Invalid email or password.\""
+    },
+    {
+      "id": "ST-05",
+      "name": "Valid Citizen Login & Protected Dashboard Access",
+      "category": "Functional",
+      "status": "PASS",
+      "durationMs": 554,
+      "detail": "Authenticated session established; dashboard loaded for Selenium Citizen"
+    },
+    {
+      "id": "ST-06",
+      "name": "Report Form Location Boundary Validation (< 3 chars)",
+      "category": "BVA / Validation",
+      "status": "PASS",
+      "durationMs": 486,
+      "detail": "Rejected 2-char location with validation alert: \"Please provide a clear location (at least 3 characters).\""
+    },
+    {
+      "id": "ST-07",
+      "name": "Locate Issue on Map, Upload Photo & Submit Complaint",
+      "category": "Functional / Upload",
+      "status": "PASS",
+      "durationMs": 1876,
+      "detail": "Submitted geo-pinned complaint with High severity and PNG photo; redirected to /complaints"
+    },
+    {
+      "id": "ST-08",
+      "name": "Search, Filter & View Toggle on Complaint Tracker",
+      "category": "UI / Functional",
+      "status": "PASS",
+      "durationMs": 1126,
+      "detail": "Verified Card/Table view toggle and search filtering for \"Maple\""
+    },
+    {
+      "id": "ST-09",
+      "name": "3-Stage Status Tracking & Resolution Note Updates",
+      "category": "Functional / State Transition",
+      "status": "PASS",
+      "durationMs": 1378,
+      "detail": "Transitioned Pending -> In Progress -> Resolved; verified 3 completed stepper stages and dashboard stats (Total=1, Resolved=1)"
+    },
+    {
+      "id": "ST-10",
+      "name": "Delete Complaint & Logout Session Guard",
+      "category": "Functional / Security",
+      "status": "PASS",
+      "durationMs": 1038,
+      "detail": "Deleted test complaint cleanly, logged out, and verified protected route redirects to /login"
+    }
+  ],
+  "screenshots": [
+    "C:\\Users\\umark\\OneDrive\\Desktop\\Aqua alert\\tests\\artifacts\\screenshots\\01-home.png",
+    "C:\\Users\\umark\\OneDrive\\Desktop\\Aqua alert\\tests\\artifacts\\screenshots\\02-login.png",
+    "C:\\Users\\umark\\OneDrive\\Desktop\\Aqua alert\\tests\\artifacts\\screenshots\\03-report.png",
+    "C:\\Users\\umark\\OneDrive\\Desktop\\Aqua alert\\tests\\artifacts\\screenshots\\04-complaints.png",
+    "C:\\Users\\umark\\OneDrive\\Desktop\\Aqua alert\\tests\\artifacts\\screenshots\\05-details-resolved.png",
+    "C:\\Users\\umark\\OneDrive\\Desktop\\Aqua alert\\tests\\artifacts\\screenshots\\06-dashboard.png"
+  ]
+}

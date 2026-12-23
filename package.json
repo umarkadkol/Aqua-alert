@@ -1,0 +1,36 @@
+{
+  "name": "aquaalert",
+  "version": "1.0.0",
+  "description": "AquaAlert – Water Issue Reporting and Management System (UN SDG 6: Clean Water and Sanitation)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "npm --prefix client run build",
+    "client:install": "npm --prefix client install",
+    "client:dev": "npm --prefix client run dev",
+    "db:init": "node database/init.js",
+    "test:selenium": "node tests/selenium.test.js"
+  },
+  "keywords": [
+    "aquaalert",
+    "sdg6",
+    "water-management",
+    "express",
+    "mysql"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^2.5.0",
+    "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "docx": "^9.18.0",
+    "pptxgenjs": "^4.0.1",
+    "selenium-webdriver": "^4.55.0"
+  }
+}

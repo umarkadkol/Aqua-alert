@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locate &amp; Report Issue — AquaAlert (UN SDG 6)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="report" class="auth-guard-loading">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>AquaAlert</span>
+        <span class="sdg-pill">UN SDG 6</span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary navigation"></nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container" style="max-width:860px;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Locate &amp; Report a Water Issue</h1>
+          <p class="page-subtitle">Pin the exact problem location on the map, set urgency, and attach photo evidence.</p>
+        </div>
+        <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+      </div>
+
+      <section class="card">
+        <div id="reportAlert" class="alert hidden" role="alert"></div>
+
+        <form id="reportForm" enctype="multipart/form-data" novalidate>
+          <div class="form-group">
+            <label for="issue_type" class="form-label">Water Issue Category *</label>
+            <select id="issue_type" name="issue_type" class="form-control" required>
+              <option value="">Select a water issue category...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Urgency / Severity Level *</span>
+            <div class="severity-pill-group">
+              <label class="severity-option">
+                <input type="radio" name="severity" value="Low">
+                <span>Low</span>
+              </label>
+              <label class="severity-option">
+                <input type="radio" name="severity" value="Medium" checked>
+                <span>Medium</span>
+              </label>
+              <label class="severity-option">
+                <input type="radio" name="severity" value="High">
+                <span>High</span>
+              </label>
+              <label class="severity-option">
+                <input type="radio" name="severity" value="Critical">
+                <span>Critical</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="location" class="form-label">Street Address / Landmark *</label>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+              <input
+                type="text"
+                id="location"
+                name="location"
+                class="form-control"
+                style="flex:1;min-width:220px;"
+                placeholder="e.g. Oak Street & 5th Avenue, near Green Park Gate"
+                maxlength="255"
+                required
+              >
+              <button type="button" id="geocodeBtn" class="btn btn-secondary">Find on Map</button>
+              <button type="button" id="locateMeBtn" class="btn btn-teal">Use My GPS</button>
+            </div>
+            <span class="form-hint">Type an address and click "Find on Map", click "Use My GPS", or click directly on the map below.</span>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Pin Exact Problem Location on Map</span>
+            <div class="map-frame">
+              <div class="map-toolbar">
+                <span style="font-size:0.84rem;font-weight:600;color:var(--ocean-900);">
+                  Click anywhere on the map to drop or move the location marker
+                </span>
+                <button type="button" id="clearPinBtn" class="btn btn-ghost btn-sm">Clear Pin</button>
+              </div>
+              <div id="reportMap" class="map-canvas"></div>
+              <div class="map-coords-bar">
+                <span id="coordsDisplay">No map pin placed yet (optional — click the map or use GPS)</span>
+              </div>
+            </div>
+            <input type="hidden" id="latitude" name="latitude">
+            <input type="hidden" id="longitude" name="longitude">
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="description" class="form-label" style="margin-bottom:0.42rem;">Issue Description *</label>
+              <span id="descriptionCharCount" class="form-hint" style="margin:0;">0 / 5000</span>
+            </div>
+            <textarea
+              id="description"
+              name="description"
+              class="form-control"
+              placeholder="Describe the leak size, water pressure drop, overflow duration, or affected area..."
+              maxlength="5000"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="photo" class="form-label">Photo Evidence (Optional)</label>
+            <div class="upload-zone">
+              <div style="font-weight:600;color:var(--ocean-900);">Upload a photo of the water issue</div>
+              <div class="form-hint" style="margin-top:0.2rem;">Accepted formats: JPG, JPEG, PNG (Max 5MB)</div>
+              <input
+                type="file"
+                id="photo"
+                name="photo"
+                class="upload-input"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+              >
+            </div>
+
+            <div id="photoPreviewBox" class="upload-preview-box hidden">
+              <img id="photoPreviewImg" class="upload-preview-img" alt="Selected issue preview">
+              <div class="upload-preview-meta">
+                <span id="photoPreviewMeta"></span>
+                <button type="button" id="removePhotoBtn" class="btn btn-secondary btn-sm">Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.85rem;flex-wrap:wrap;margin-top:1.5rem;">
+            <button type="submit" id="reportSubmitBtn" class="btn btn-primary btn-lg">
+              Submit Water Issue Report
+            </button>
+            <a href="complaints.html" class="btn btn-secondary btn-lg">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 AquaAlert — Water Issue Reporting &amp; Management System (UN SDG 6)</span>
+      <span id="dbStatusBadge" class="sdg-pill">Database Connected</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

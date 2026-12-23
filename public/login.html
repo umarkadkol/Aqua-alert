@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — AquaAlert (UN SDG 6)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>AquaAlert</span>
+        <span class="sdg-pill">UN SDG 6</span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="login.html" class="nav-link active">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Create Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content auth-wrapper">
+    <div class="auth-split">
+      <aside class="auth-aside">
+        <div>
+          <span class="sdg-pill" style="background:rgba(255,255,255,0.14);color:#e0f2fe;border-color:rgba(186,230,253,0.3);">
+            Water Issue Command Center
+          </span>
+          <h2>Welcome Back to AquaAlert</h2>
+          <p>Sign in to monitor your active water complaints, drop pins for new incidents, and verify completed repairs.</p>
+          <ul class="auth-checklist">
+            <li>&#10003; Real-time dashboard counts &amp; category analytics</li>
+            <li>&#10003; Live 3-stage complaint progress tracker</li>
+            <li>&#10003; Or try the 1-click Demo Citizen Account right away</li>
+          </ul>
+        </div>
+        <div style="font-size:0.82rem;color:#93c5fd;">
+          Every drop saved brings communities closer to UN SDG 6.
+        </div>
+      </aside>
+
+      <section class="auth-card" aria-labelledby="loginTitle">
+        <div class="auth-header">
+          <h1 id="loginTitle" class="auth-title">Citizen Sign In</h1>
+          <p class="auth-subtitle">Access your dashboard, map tools, and complaint tracker</p>
+        </div>
+
+        <div id="loginAlert" class="alert hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block btn-lg">
+            Sign In
+          </button>
+        </form>
+
+        <div class="auth-divider">or instant preview</div>
+
+        <button type="button" id="demoLoginBtn" class="btn btn-teal btn-block">
+          Explore with Demo Citizen Account
+        </button>
+
+        <div class="auth-footer">
+          New to AquaAlert? <a href="register.html"><strong>Create a free account</strong></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 AquaAlert — Water Issue Reporting &amp; Management System (UN SDG 6)</span>
+      <span id="dbStatusBadge" class="sdg-pill">Database Connected</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

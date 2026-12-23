@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Details &amp; Tracking — AquaAlert (UN SDG 6)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="details" class="auth-guard-loading">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>AquaAlert</span>
+        <span class="sdg-pill">UN SDG 6</span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary navigation"></nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header no-print">
+        <div>
+          <h1 class="page-title">Complaint Details &amp; Live Progress</h1>
+          <p class="page-subtitle">Inspect location pin, field photo evidence, resolution timeline, and update repair status.</p>
+        </div>
+        <a href="complaints.html" class="btn btn-secondary btn-sm">&larr; Back to Complaints</a>
+      </div>
+
+      <div id="detailsAlert" class="alert hidden" role="alert"></div>
+
+      <div id="complaintDetailsContent">
+        <div class="card">
+          <p style="color:var(--slate-500);margin:0;">Loading complaint details...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 AquaAlert — Water Issue Reporting &amp; Management System (UN SDG 6)</span>
+      <span id="dbStatusBadge" class="sdg-pill">Database Connected</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

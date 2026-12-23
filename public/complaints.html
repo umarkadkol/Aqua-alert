@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaints — AquaAlert (UN SDG 6)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="complaints" class="auth-guard-loading">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>AquaAlert</span>
+        <span class="sdg-pill">UN SDG 6</span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary navigation"></nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Track Reported Complaints</h1>
+          <p class="page-subtitle">Search by ID or keyword, filter by status or severity, export CSV, and monitor repair progress.</p>
+        </div>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <button type="button" id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+          <a href="report.html" class="btn btn-primary">+ Locate &amp; Report Issue</a>
+        </div>
+      </div>
+
+      <div id="complaintsAlert" class="alert hidden" role="alert"></div>
+
+      <section class="card" style="margin-bottom:1.35rem;" aria-label="Filter complaints">
+        <div class="filter-bar">
+          <div>
+            <label for="searchInput" class="form-label">Search</label>
+            <input
+              type="search"
+              id="searchInput"
+              class="form-control"
+              placeholder="Search ID (#1), location, or description..."
+            >
+          </div>
+
+          <div>
+            <label for="categoryFilter" class="form-label">Category</label>
+            <select id="categoryFilter" class="form-control">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="statusFilter" class="form-label">Status</label>
+            <select id="statusFilter" class="form-control">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="severityFilter" class="form-label">Severity</label>
+            <select id="severityFilter" class="form-control">
+              <option value="">All Levels</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+
+          <div>
+            <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <h2 class="card-title">Complaint Tracker</h2>
+            <span id="resultsCountLabel" class="sdg-pill">Loading...</span>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Switch layout view">
+            <button type="button" id="viewCardsBtn" class="active">Cards</button>
+            <button type="button" id="viewTableBtn">Table</button>
+          </div>
+        </div>
+        <div id="complaintsListContainer">
+          <p style="color:var(--slate-500);margin:0;">Loading your complaints...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 AquaAlert — Water Issue Reporting &amp; Management System (UN SDG 6)</span>
+      <span id="dbStatusBadge" class="sdg-pill">Database Connected</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — AquaAlert (UN SDG 6)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>AquaAlert</span>
+        <span class="sdg-pill">UN SDG 6</span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Create Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content auth-wrapper">
+    <div class="auth-split">
+      <aside class="auth-aside">
+        <div>
+          <span class="sdg-pill" style="background:rgba(255,255,255,0.14);color:#e0f2fe;border-color:rgba(186,230,253,0.3);">
+            UN SDG 6 · Citizen Portal
+          </span>
+          <h2>Report Leaks &amp; Save Clean Water</h2>
+          <p>Create your free AquaAlert account to file geo-located water issues, attach photos, and track repairs in real time.</p>
+          <ul class="auth-checklist">
+            <li>&#10003; Pinpoint problem locations via GPS or interactive map</li>
+            <li>&#10003; Track status across Pending, In Progress &amp; Resolved</li>
+            <li>&#10003; Export personal reports and print status summaries</li>
+          </ul>
+        </div>
+        <div style="font-size:0.82rem;color:#93c5fd;">
+          Supporting UN Sustainable Development Goal 6: Clean Water &amp; Sanitation
+        </div>
+      </aside>
+
+      <section class="auth-card" aria-labelledby="registerTitle">
+        <div class="auth-header">
+          <h1 id="registerTitle" class="auth-title">Create Account</h1>
+          <p class="auth-subtitle">Enter your details below to register as an AquaAlert citizen</p>
+        </div>
+
+        <div id="registerAlert" class="alert hidden" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="name" class="form-label">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-control"
+              placeholder="e.g. Amina Patel"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="At least 6 characters"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              class="form-control"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            >
+          </div>
+
+          <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block btn-lg">
+            Create Citizen Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html"><strong>Sign in here</strong></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 AquaAlert — Water Issue Reporting &amp; Management System (UN SDG 6)</span>
+      <span id="dbStatusBadge" class="sdg-pill">Database Connected</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
